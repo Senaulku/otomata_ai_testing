@@ -85,7 +85,7 @@ elif scenario == "Sadece Bilet Sınıfı (Pclass)":
 elif scenario == "Veri Kaybı (Epsilon \u03b5 Geçişi)":
     X_noisy_live = live_corrupt_epsilon(X_test, noise_slider)
     X_model_input = X_noisy_live.copy()
-    X_model_input.loc[X_model_input['Age'] == -999, 'Age'] = 0
+    X_model_input.loc[X_model_input['Age'] == -999, 'Age'] = 29
     plot_key = 'Epsilon_Loss'
 else:
     X_noisy_live = live_corrupt_age(X_test, noise_slider)
@@ -167,7 +167,7 @@ ax2.hist(X_test['Age'], bins=15, alpha=0.5, color='#1D3557', label='Orijinal Tem
 
 X_age_hist = X_noisy_live['Age'].copy()
 if plot_key == 'Epsilon_Loss':
-    X_age_hist[X_age_hist == -999] = 0
+    X_age_hist[X_age_hist == -999] = 29
 ax2.hist(X_age_hist, bins=15, alpha=0.5, color='#E63946', label='Gürültülü Bozuk Veri')
 ax2.set_xlabel("Sisteme Girilen Yaş Sembolleri")
 ax2.set_ylabel("Yolcu Sayısı")
