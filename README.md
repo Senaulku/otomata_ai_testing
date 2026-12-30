@@ -6,7 +6,15 @@ Bir karar ağacını sonlu otomat gibi ele alıp girdiler bozulduğunda ne kadar
 
 ESOGÜ Bilgisayar Mühendisliği · Biçimsel Diller ve Otomata final projesi · Grup 22
 
-![Cinsiyet bilgisi bozuldukça doğruluğun düşüşü](assets/kirilma-egrisi.png)
+> **Not:** Proje Mayıs 2026'da teslim edildi. Arayüz, otomat çizimi ve kayıp yaş hesabı ders bittikten sonra, Aralık 2026'da geliştirildi. Bu yüzden buradaki ekranlar ve bazı sonuçlar teslim edilen sürümden farklıdır.
+
+**Gürültü arttıkça doğruluğun düşüşü**
+
+![Gürültü oranına göre doğruluk grafiği](assets/dayaniklilik.png)
+
+**Bir yolcunun otomattaki yolu:** mavi temiz veriyle, kırmızı bozuk veriyle izlenen yol
+
+![Yolcunun temiz ve bozuk veriyle izlediği yollar](assets/otomat.png)
 
 ## Model otomata nasıl karşılık geliyor?
 
@@ -30,6 +38,8 @@ Doğruluk (%), 179 yolculuk test kümesinde:
 | Yaş bilgisinin kaybı | 80,4 | 79,3 | 78,2 | 78,2 |
 | Yaş, cinsiyet ve sınıf birlikte | 80,4 | 63,7 | 49,7 | 33,0 |
 
+Karşılaştırma için: herkese "öldü" demek bu kümede %58,7 doğruluk verir.
+
 Model en çok cinsiyet bilgisine dayanıyor (özellik önemi 0,65). Bu yüzden en hızlı düşüş de bu bilgi bozulduğunda görülüyor.
 
 ## Çalıştırma
@@ -46,8 +56,9 @@ python -m streamlit run app.py
 
 | Dosya | İçerik |
 |---|---|
+| `gurultu.py` | Girdileri bozan beş senaryo; eğitim betiği ve arayüz ortak kullanır |
 | `model_egitim.py` | Modelin eğitimi, durumların çıkarılması, gürültü testleri |
-| `app.py` | Streamlit arayüzü: canlı gürültü ayarı ve grafikler |
+| `app.py` | Streamlit arayüzü: dayanıklılık grafiği, otomat çizimi, yolcu listesi |
 | `train.csv` | Titanic veri seti; eğitim ve test bölümleri buradan ayrılır |
 | `test.csv` | Titanic veri setinin etiketsiz bölümü, kodda kullanılmaz |
 
