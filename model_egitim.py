@@ -89,7 +89,7 @@ for lvl in noise_levels:
     if lvl > 0:
         np.random.seed(42)
         mask = np.random.rand(len(X_eps)) < lvl
-        X_eps.loc[mask, 'Age'] = 0
+        X_eps.loc[mask, 'Age'] = 29  # kayıp yaş, app.py ile aynı şekilde 29 ile doldurulur
     results_manifest['Epsilon_Loss'].append(accuracy_score(y_test, clf.predict(X_eps)))
 
 print("4. Aşama: Akademik Çıktılar Kaydediliyor...")
